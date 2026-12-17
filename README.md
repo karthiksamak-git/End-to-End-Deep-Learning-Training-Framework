@@ -1,36 +1,22 @@
-# dl-train-framework
+<picture><img src=".github/cover.svg" width="100%" alt="From PyTorch to ONNX"></picture>
 
-[![CI](https://github.com/karthiksamak-git/End-to-End-Deep-Learning-Training-Framework/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/karthiksamak-git/End-to-End-Deep-Learning-Training-Framework/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Live demo](https://img.shields.io/badge/demo-live-6d5efc.svg)](https://dl-train-framework.vercel.app)
+**From PyTorch to ONNX** trains a residual network on Fashion-MNIST and runs the exported classifier locally in the browser. A separate tabular pipeline trains and evaluates a multilayer perceptron.
 
-End-to-end deep learning training framework in PyTorch — from raw data to a model
-running in a browser. Every number in this README comes from a run that actually
-executed on CPU; the JSON artifacts those runs produced are committed under
-[`web/public/data/`](web/public/data) and rendered by the Next.js dashboard in
-[`web/`](web).
+[Open the playground](https://dl-train-framework.vercel.app/playground) · [Install](#install) · [Usage](#usage) · [Architecture](#architecture) · [Tests](#testing-and-ci)
 
-- **Training** — custom MLP and residual CNN, AMP when a GPU is present, gradient
-  clipping, three LR schedulers, early stopping, atomic checkpoints, resume with
-  exact RNG restoration.
-- **Experiments** — stratified splits, leak-free preprocessing, seeded runs, config
-  captured with every run, git commit in every checkpoint.
-- **Evaluation** — 5-fold stratified cross-validation, Optuna (TPE + median
-  pruning) hyper-parameter search, confusion matrices, per-class metrics,
-  calibration curves and an auto-generated findings report.
-- **Delivery** — ONNX export (opset 17, dynamic batch) with a numerical parity
-  check, static JSON artifacts, and a Next.js dashboard whose playground runs the
-  exported network locally with `onnxruntime-web` (WASM).
+## Try a prediction
 
-**Live demo:** <https://dl-train-framework.vercel.app> — no sign-in, no server-side
-inference; the playground downloads the 1.87 MB ONNX file and runs it with WASM in
-your browser.
+1. Load a test sample in the playground and inspect the predicted class.
+2. Draw your own version on the 28 × 28 canvas. Compare the class probabilities with the original sample.
+3. Explore the [error gallery](https://dl-train-framework.vercel.app/error-analysis) to find examples the model confuses.
 
-![Overview](docs/screenshots/overview.png)
+The **1.87 MB** ONNX model runs through WebAssembly. The recorded CPU experiment reached **87.85% accuracy** on 2,000 held-out images. That result describes the test set, so expect different performance on hand drawings.
 
----
+![Drawing canvas and local classifier output](docs/screenshots/playground.png)
 
-## Results (real, measured on CPU)
+[Recorded metrics](web/public/data/) · [Training dashboard](https://dl-train-framework.vercel.app) · [License](LICENSE)
+
+## Results on CPU
 
 ### Tabular — Breast Cancer (569 samples, 30 features, binary)
 
